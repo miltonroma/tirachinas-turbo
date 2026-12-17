@@ -113,7 +113,7 @@ h2{font-size:34px}
 .pips i.f{background:var(--or)}
 .up.gr{background:color-mix(in srgb,var(--or) 14%,transparent);border-radius:12px;padding-left:8px;padding-right:8px}.up .sg{font-size:13px}.buy{grid-row:span 4;background:light-dark(#1d1b2c,#3a4160);color:#fff;border:0;border-radius:14px;min-height:48px;min-width:92px;padding:6px 12px;display:flex;align-items:center;justify-content:center;gap:6px;font:400 20px 'Lilita One',Rubik,sans-serif}
 .buy:disabled{opacity:.35;cursor:default}
-.sens{display:block;width:100%;margin-top:12px;min-height:44px;background:none;border:0;color:var(--muted);font-size:15px}.dos{display:flex;gap:10px}.ver{margin:2px 0 -6px;text-align:center;font-size:12px;color:var(--muted)}#pTxt{display:block;width:100%;height:84px;margin:12px 0 8px;resize:none;border-radius:12px;border:2px solid var(--line);background:transparent;color:inherit;font:500 13px/1.4 Rubik,sans-serif;padding:10px 12px;user-select:text;-webkit-user-select:text;word-break:break-all}.sens b{color:var(--ci);text-decoration:underline;text-underline-offset:3px}
+.sens{display:block;width:100%;margin-top:12px;min-height:44px;background:none;border:0;color:var(--muted);font-size:15px}.dos{display:flex;gap:10px}.act{display:block;width:100%;min-height:44px;margin-top:10px;border:0;border-radius:12px;background:var(--yl);color:#1d1b2c;font-weight:700;font-size:15px}#perfil.esc,#part{justify-content:flex-start}.mute.quien{right:auto;left:14px;display:flex;align-items:center;gap:7px;max-width:62%}.quien svg{width:20px;height:20px;flex:none}.quien span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mute.quien::after{content:"▾"}.perf{display:flex;gap:8px}.perf button{border:3px solid var(--line);border-radius:16px;background:none;color:inherit;min-height:60px;padding:6px 10px}.perf .per{flex:1;text-align:left;line-height:1.3}.perf .per[aria-pressed=true]{border-color:var(--or)}.perf b{display:block;font:400 21px/1.2 'Lilita One',Rubik,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.perf small{font-size:13px;color:var(--muted)}.perf .edi{font-weight:700;font-size:15px}.ver{margin:2px 0 -6px;text-align:center;font-size:12px;color:var(--muted)}#pTxt{display:block;width:100%;height:84px;margin:12px 0 8px;resize:none;border-radius:12px;border:2px solid var(--line);background:transparent;color:inherit;font:500 13px/1.4 Rubik,sans-serif;padding:10px 12px;user-select:text;-webkit-user-select:text;word-break:break-all}.sens b{color:var(--ci);text-decoration:underline;text-underline-offset:3px}
 .mute{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;background:rgba(29,27,44,.7);color:#fff;border:0;border-radius:12px;min-width:44px;min-height:44px;font-weight:700;font-size:14px;padding:0 10px}
 .ov{overflow-x:hidden}#shop{background:none}#shop .card{max-height:61%;padding-top:14px}#shop h2{font-size:30px}.arma{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;margin-top:4px}.arma #shMsg{color:var(--or);text-align:right}
 .up strong small{font-weight:500;color:var(--muted);font-size:14px}.up p b{color:var(--or)}.pips i.h{background:none;border:2px solid var(--or)}#ups .pips i{width:auto;flex:1;max-width:26px}#ups .pips i:last-child{max-width:40px}
@@ -151,6 +151,7 @@ h2{font-size:34px}
   </div>
 
   <div class="ov" id="home" hidden>
+    <button class="mute quien" data-act="perfiles" aria-label="Cambiar de perfil"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-7.5 9-7.5s9 2.5 9 7.5z"/></svg><span id="sPerf"></span></button>
     <h1 class="logo">Tirachinas<span>Turbo</span></h1>
     <div class="card">
       <div class="aviso" id="aviso" hidden><b>Mejoras nuevas:</b> cada nivel suma un poco y cada 5 hay una mejora grande. Tus vehículos conservan su fuerza. Si empiezas de cero, se reinician monedas, rutas y copas.<div class="btns"><button data-act="cero">Empezar desde el chasis</button><button data-act="seguir">Seguir como estoy</button></div></div>
@@ -162,7 +163,7 @@ h2{font-size:34px}
       </div>
       <div class="btns"><button class="alt" data-act="shop">Taller<span class="num" id="n1" hidden></span></button><button class="go" data-act="play">Jugar</button></div>
       <button class="race" data-act="race">Carrera</button>
-      <div class="dos"><button class="sens" data-act="sens">Dirección: <b id="sensT">normal</b></button><button class="sens" data-act="part"><b>Pasar partida</b></button></div><p class="ver" id="ver" hidden></p>
+      <div class="dos"><button class="sens" data-act="sens">Dirección: <b id="sensT">normal</b></button><button class="sens" data-act="part"><b>Pasar partida</b></button></div><p class="ver" id="ver" hidden></p><button class="act" id="act" data-act="act" hidden></button>
     </div>
   </div>
 
@@ -202,6 +203,14 @@ h2{font-size:34px}
     <p class="sub" id="pMsg" role="status"></p>
     <div class="btns"><button class="alt" data-act="home">Volver</button><button class="go" id="pGo" data-act="pCarga">Cargar</button></div>
   </div></div>
+  <div class="ov" id="perfil" hidden><div class="card">
+    <h2 id="fTit"></h2><p class="sub" id="fSub"></p>
+    <div class="rutas" id="fLis"></div>
+    <label class="nom" id="fNom">Nombre <input id="fTxt" maxlength="12" autocomplete="off" spellcheck="false"></label>
+    <p class="sub" id="fMsg" role="status"></p>
+    <div class="btns"><button class="alt" data-act="fAtras">Volver</button><button class="go" id="fVa" data-act="fVa"></button></div>
+    <button class="sens" id="fBor" data-act="fBor"><b></b></button>
+  </div></div>
   <div class="ov" id="lobby" hidden><div class="card">
     <h2>Con amigos</h2><p class="sub" id="lRuta"></p>
     <label class="nom">Tu nombre <input id="nom" maxlength="12" autocomplete="off" placeholder="Piloto"></label>
@@ -234,8 +243,18 @@ const hash=i=>{let h=Math.imul(i^0x5bd1e995,2654435761);h^=h>>>15;return (h>>>0)
 
 // ---------- guardado ----------
 // las partidas anteriores quedan intactas en 'tirachinas.v1' y 'tirachinas.v2'
-const KEY='tirachinas.v4';
+// cada perfil tiene su partida: el primero sigue en 'tirachinas.v4', los demás en 'tirachinas.v4.p2', '.p3'… (los números no se repiten)
+const LLAVE=id=>'tirachinas.v4'+(id===1?'':'.p'+id);
 try{if(window.App&&App.partidas){const g=JSON.parse(App.partidas());for(const k in g)localStorage.setItem(k,g[k])}}catch(e){}
+const escribe=(k,t)=>{try{localStorage.setItem(k,t)}catch(e){}try{if(window.App&&App.guardar)App.guardar(k,t)}catch(e){}};
+// lista de perfiles: a = el que juega, s = próximo número, l = [{id, n: nombre, d: dirección}]
+let PF=null;
+function leePF(){
+  try{const q=JSON.parse(localStorage.getItem('tirachinas.perfiles')),l=q.l.filter(p=>Number.isInteger(p.id)&&p.id>0&&typeof p.n==='string');if(l.length)return {a:q.a,s:Math.max(q.s|0,...l.map(p=>p.id+1)),l}}catch(e){}
+  if(PF)return PF;let n='',d=1;try{n=(localStorage.getItem('tirachinas.nombre')||'').slice(0,12);d=+(localStorage.getItem('tirachinas.dir')??1)}catch(e){}
+  return {a:1,s:2,l:[{id:1,n:n||'Jugador 1',d}]}}
+PF=leePF();let PA=PF.l.some(p=>p.id===PF.a)?PF.a:PF.l[0].id;
+const perf=()=>PF.l.find(p=>p.id===PA)||PF.l[0],guardaPF=f=>{PF=leePF();f(PF);PF.a=PA;escribe('tirachinas.perfiles',JSON.stringify(PF))};
 // rutas con tirachinas: terminar una abre la siguiente
 const CAMP=[
   {id:'campo',name:'El Campo',tema:'campo',len:20000,seed:7041,fr:1,pago:1},
@@ -257,8 +276,9 @@ const VUEL=[
 let RM=null,META=CAMP[0].len,FIN=META;
 const CERO={goma:0,ruedas:0,turbo:0,carro:0,giro:0,iman:0,susp:0,nitro:0,patro:0},CEROA={alas:0,helice:0,fus:0,cola:0,tanque:0,tren:0};
 let VL=false;
+function leeSave(id){
 let save={coins:0,runs:0,ri:0,rt:{},rit:0,rita:0,veh:'auto',ria:0,gold:false,paint:'roja',aviso:false,elige:false,lv:{...CERO},av:{...CEROA}};
-try{const n4=JSON.parse(localStorage.getItem(KEY)),s=n4&&n4.lv?n4:JSON.parse(localStorage.getItem('tirachinas.v3'));if(s&&s.lv)save={...save,...s,lv:{...CERO,...s.lv},av:{...CEROA,...s.av}};else{
+try{const n4=JSON.parse(localStorage.getItem(LLAVE(id)));if(id!==1&&!(n4&&n4.lv))return save;const s=n4&&n4.lv?n4:JSON.parse(localStorage.getItem('tirachinas.v3'));if(s&&s.lv)save={...save,...s,lv:{...CERO,...s.lv},av:{...CEROA,...s.av}};else{
   const v=JSON.parse(localStorage.getItem('tirachinas.v2')),o=JSON.parse(localStorage.getItem('tirachinas.v1'));if(v&&v.gold||o&&o.best>300)save.gold=true;
   if(v&&v.lv){
     // qué tan rápido corría antes, para que los rivales arranquen a su altura
@@ -269,7 +289,9 @@ try{const n4=JSON.parse(localStorage.getItem(KEY)),s=n4&&n4.lv?n4:JSON.parse(loc
       save.rt.campo={best:Math.min(v.best||0,META),done:v.done?1:0,bestT:0};save.race={};for(const id in v.race||{})save.race[id]={t:0,p:v.race[id].p,c:v.race[id].c??0}}}
   else if(save.gold)save.paint='dorada'}
   if(!(n4&&n4.lv)){for(const o of [save.lv,save.av])for(const k in o)o[k]*=5;save.elige=save.runs>0}}catch(e){}
-const store=()=>{const t=JSON.stringify(save);try{localStorage.setItem(KEY,t)}catch(e){}try{if(window.App&&App.guardar)App.guardar(KEY,t)}catch(e){}};
+return save}
+let save=leeSave(PA);
+const store=()=>escribe(LLAVE(PA),JSON.stringify(save));
 const CL=()=>save.veh==='avion'?VUEL:CAMP,RI={get i(){return save.veh==='avion'?save.ria:save.ri},set i(v){if(save.veh==='avion')save.ria=v;else save.ri=v}};
 const CR=()=>CL()[RI.i],BR=()=>save.rt[CR().id]||(save.rt[CR().id]={best:0,done:0,bestT:0}),abierta=i=>{const q=CL()[i]&&CL()[CL()[i].inf?0:i-1];return i===0||!!(q&&save.rt[q.id]&&save.rt[q.id].done)},vecina=d=>{for(let i=RI.i+d;CL()[i];i+=d)if(abierta(i))return i;return -1};
 const COMUN=[
@@ -1340,7 +1362,7 @@ const inp={steer:0,pitch:0,turbo:0},kb={left:0,right:0,up:0,down:0,turbo:0};
 function newCar(){return {x:REST.x,y:REST.y,z:0,vx:0,vy:0,vz:0,yaw:0,steerVis:0,s:0,a:0,w:0,ground:false,crashed:false,rot:0,maxX:0,still:0,wheel:0,flame:0,charges:VL?SA.cargas():ST.cargas(),vidas:VL?SA.vidas():ST.vidas(),burn:0,tHeld:false,airT:0,airD:0,roll:0,dead:false,deadT:0}}
 const nivA=()=>({...save.av,iman:save.lv["iman"],patro:save.lv["patro"]}),viste=()=>{vestir(car3,gr(save.lv));vestir(av3,gr(nivA()))};
 function campo(){setPaint();RM=null;VL=save.veh==='avion';RV=[];hideCars();META=CR().len;setCurve(CR().c);setTema(CR().tema);viste();gomaR()}
-function toHome(){campo();state='home';resetWorld();car=newCar();showOv('home');badge();setPaint();const b=BR(),i=RI.i;$('aviso').hidden=!save.elige;$('sRuta').textContent=(CR().inf?'':(i+1)+'. ')+CR().name;$('sMeta').textContent=CR().inf?'Sin meta: un premio por kilómetro':b.done?b.bestT?'Completado · '+fmtT(b.bestT):'Completado':'Meta a '+fmtM(META);$('rAnt').disabled=i===0;$('rSig').disabled=vecina(1)<0;{const q=CL()[i+1];$('sAbre').textContent=q&&!abierta(i+1)?'Llega a la meta para abrir '+q.name+(i?'':' y la ruta sin fin'):''}$('sProg').style.width=(CR().inf?b.best%10000/100:b.done?100:b.best/META*100)+'%';$('sBest').textContent=fmtM(b.best);$('sCoins').textContent=save.coins;$('sensT').textContent=SENS[sens][0]}
+function toHome(){campo();state='home';resetWorld();car=newCar();showOv('home');badge();setPaint();const b=BR(),i=RI.i;$('aviso').hidden=!save.elige;$('sRuta').textContent=(CR().inf?'':(i+1)+'. ')+CR().name;$('sMeta').textContent=CR().inf?'Sin meta: un premio por kilómetro':b.done?b.bestT?'Completado · '+fmtT(b.bestT):'Completado':'Meta a '+fmtM(META);$('rAnt').disabled=i===0;$('rSig').disabled=vecina(1)<0;{const q=CL()[i+1];$('sAbre').textContent=q&&!abierta(i+1)?'Llega a la meta para abrir '+q.name+(i?'':' y la ruta sin fin'):''}$('sProg').style.width=(CR().inf?b.best%10000/100:b.done?100:b.best/META*100)+'%';$('sBest').textContent=fmtM(b.best);$('sCoins').textContent=save.coins;$('sensT').textContent=SENS[sens][0];$('sPerf').textContent=perf().n;if(window.App&&App.menu)App.menu()}
 function startRun(){audio();campo();unir(VL?av3:car3);resetWorld();car=newCar();drag=null;pull=0;aimYaw=0;run={coins:0,flips:0,air:0,bonus:0,best:false,t:0,mult:1,trick:0,fin:false,finT:0};$('tip').textContent=VL?E.alas<1?'Mejora las alas hasta el nivel 5: ahí llegan las de tela':E.helice&&save.runs%2?'Pasa por los aros para cargar el turbo':'Sube en las corrientes de aire':E.ruedas<1?'Mejora las ruedas hasta el nivel 5: ahí llega el primer par':E.turbo&&save.runs<12?'Turbo: un toque, un empujón':E.ruedas>3&&!save.mort?'En el aire, mueve la palanca ▲ o ▼ para hacer un mortal':'Los mortales cargan el turbo y multiplican las monedas';fly.length=0;state='aim';showOv(null);for(const p of parts){p.life=0;p.m.visible=false}}
 function launch(){
   drag=null;
@@ -1385,7 +1407,7 @@ function endRun(){
 
 // ---------- física (plano x-y, y hacia arriba) ----------
 // sensibilidad de la dirección, a elección del jugador
-const SENS=[['suave',.7],['normal',1],['rápida',1.45]];let sens=1;try{const v=localStorage.getItem('tirachinas.dir');if(v!==null&&SENS[+v])sens=+v}catch(e){}
+const SENS=[['suave',.7],['normal',1],['rápida',1.45]];let sens=SENS[perf().d]?perf().d:1;
 const TP=330,TPN=()=>TP*(VL?1+.015*lr('helice'):FO.nitro(lr('nitro')));
 function crash(c,v){
   c.dead=true;c.deadT=0;c.s=-Math.min(160,v*.3);c.ground=true;c.flame=0;c.spinV=(Math.random()<.5?-1:1)*1.6;
@@ -1665,7 +1687,7 @@ function openRace(){state='race';RM=null;hideCars();marcaVeh();$('rutas').innerH
   $('ligas').innerHTML=LIGAS.map((l,k)=>`<button data-liga="${k}" aria-pressed="${k===liga}" ${k>n?'disabled':''}><b><i style="background:${l.c}"></i>${l.n}</b><small>${k>n?'Gana '+LIGAS[k-1].n:n>k?'Ganada · '+premio(1,RUTAS[ruta],l.x):'1.º: '+(premio(1,RUTAS[ruta],l.x)+Math.round(COPA*RUTAS[ruta].pago*l.x/10)*10)}</small></button>`).join('');showOv('race')}
 
 // ---------- correr con amigos: cada uno avisa dónde está y el resto lo dibuja ----------
-const NET={room:null,st:'off',peers:[],vis:new Set()};let NOMBRE='';try{NOMBRE=(localStorage.getItem('tirachinas.nombre')||'').slice(0,12)}catch(e){}
+const NET={room:null,st:'off',peers:[],vis:new Set()};let NOMBRE=perf().n;
 const num=(v,a,b)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):0,yoP=()=>NET.peers.find(p=>p.sameTab);
 const say=o=>{if(NET.room)NET.room.presence(o).catch(()=>{})};
 function netOff(){NET.st='no';NET.room=null;NET.peers=[];lobby()}
@@ -1704,7 +1726,7 @@ function lobby(){
   $('lMsg').textContent=NET.st==='con'?'Conectando…':NET.st==='no'?window.App?'Para correr con amigos, abre el juego desde el link de Claude. En la app puedes correr contra rivales.':'No se pudo conectar. Para correr juntos, cada uno abre el juego desde el link con su cuenta de Claude, y el dueño del juego tiene que haberlos invitado con Compartir.':l.length<2?'Eres el único en la sala. Pide a tus amigos que abran el juego y entren en Carrera › Con amigos.':'¡Listos! Cualquiera puede largar.'+(otros?' ('+otros+' corriendo ahora)':'');
   $('lTab').innerHTML=l.map((p,i)=>`<div class="${me&&p.peer===me.peer?'yo':''}"><span><i style="background:${COLS[i%8][0]}"></i>${esc(p.presence.n||'Piloto')}</span><span>${me&&p.peer===me.peer?'tú':'listo'}</span></div>`).join('');
 }
-$('nom').addEventListener('input',e=>{NOMBRE=e.target.value.trim().slice(0,12);try{localStorage.setItem('tirachinas.nombre',NOMBRE)}catch(_){}if(NET.room)say({n:NOMBRE||'Piloto'})});
+$('nom').addEventListener('input',e=>{NOMBRE=e.target.value.trim().slice(0,12);if(NOMBRE)guardaPF(()=>{perf().n=NOMBRE});if(NET.room)say({n:NOMBRE||'Piloto'})});
 function raceHud(){
   const f=RM.r.len,n=RV.filter(v=>!v.out).length+1;$('hDist').textContent=(RM.pos||n)+'.º / '+n;$('hBest').textContent=fmtT(run.fin?run.time:run.t)+(RM.r.vueltas?' · vuelta '+Math.min(RM.r.vueltas,Math.floor(Math.max(0,car.x)/RM.r.L)+1)+' de '+RM.r.vueltas:' · faltan '+fmtM(FIN-car.x));$('hProg').style.width=clamp(car.x/f,0,1)*100+'%';$('hMark').hidden=true;
   const d=$('hDots');while(d.children.length<RV.length)d.appendChild(document.createElement('s'));[...d.children].forEach((e,i)=>{const v=RV[i];e.hidden=!v||v.out;if(v){e.style.left=clamp(v.x/f,0,1)*100+'%';e.style.background=COLS[v.col%8][0]}});
@@ -1764,7 +1786,7 @@ addEventListener('keyup',e=>{const k=KM[e.code];if(k){kb[k]=0;syncInp()}});
 addEventListener('blur',()=>{for(const k in kb)kb[k]=0;padP=null;turboP=null;padHome();syncInp()});
 
 // ---------- pantallas ----------
-const OVS={home:$('home'),end:$('end'),shop:$('shop'),race:$('race'),lobby:$('lobby'),rend:$('rend'),part:$('part')};
+const OVS={home:$('home'),end:$('end'),shop:$('shop'),race:$('race'),lobby:$('lobby'),rend:$('rend'),part:$('part'),perfil:$('perfil')};
 function showOv(n){for(const k in OVS)OVS[k].hidden=k!==n}
 let nueva=null;
 function renderShop(){
@@ -1780,11 +1802,18 @@ game.addEventListener('click',e=>{
   if(b.dataset.liga){liga=+b.dataset.liga;openRace();return}
   if(b.dataset.ruta){ruta=+b.dataset.ruta;liga=Math.min(2,copas(RUTAS[ruta].id));openRace();return}
   const a=b.dataset.act;
-  if(a==='sens'){sens=(sens+1)%3;try{localStorage.setItem('tirachinas.dir',sens)}catch(_){}$('sensT').textContent=SENS[sens][0];return}
+  if(a==='sens'){sens=(sens+1)%3;guardaPF(()=>{perf().d=sens});$('sensT').textContent=SENS[sens][0];return}
   if(a==='antes'||a==='despues'){const i=vecina(a==='antes'?-1:1);if(i>=0){RI.i=i;store();toHome()}return}
   if(a==='cero'){save={coins:0,runs:0,ri:0,rt:{},rit:save.rit,gold:save.gold,paint:save.paint,pint:save.pint,aviso:false,elige:false,veh:save.veh,ria:0,rita:save.rita,lv:{...CERO},av:{...CEROA}};store();toHome();return}
   if(a==='seguir'){save.elige=false;store();toHome();return}
   if(a==='part'){state='part';pend=null;$('pTxt').value='';$('pMsg').textContent='';$('pGo').textContent='Cargar';showOv('part');return}
+  if(a==='act'){App.actualizar();return}
+  if(a==='perfiles'){openPerf();return}
+  if(a==='perf'){const i=+b.dataset.id;if(i!==PA)ponPerf(i);toHome();return}
+  if(a==='edita'){openPerf(+b.dataset.id);return}
+  if(a==='fAtras'){if(fM==='lista')toHome();else openPerf();return}
+  if(a==='fVa'){perfVa();return}
+  if(a==='fBor'){perfBorra();return}
   if(a==='pCopia'){copiaPart();return}
   if(a==='pCarga'){cargaPart();return}
   if(a==='sigue'){RI.i=Math.min(CL().length-1,RI.i+1);store();toHome();return}
@@ -1797,6 +1826,36 @@ game.addEventListener('click',e=>{
   if(a==='play')startRun();else if(a==='shop'){const c=state==='race'||!!RM;if(RM){if(NET.room)say({l:null,c:null});campo();resetWorld();car=newCar()}
     $('shGo').dataset.act=c?'race':'play';$('shGo').textContent=c?'Correr':'Jugar';if(c){campo();resetWorld();car=newCar()}$('shMsg').textContent='';state='shop';renderShop();showOv('shop');$('shop').firstElementChild.scrollTop=0}else if(a==='home')toHome();
 });
+
+// ---------- perfiles: cada persona con su progreso ----------
+let fM='lista',fSeg=false;const MAXPF=6;
+function ponPerf(id){PA=id;guardaPF(()=>{});save=leeSave(id);sens=SENS[perf().d]?perf().d:1;NOMBRE=perf().n;ruta=save.veh==='avion'?RUT_A:0;liga=0;if(NET.room)say({n:NOMBRE})}
+// m: 'lista', 'nuevo' o el número del perfil que se edita
+function openPerf(m='lista'){
+  state='perfil';fM=m;fSeg=false;PF=leePF();const li=m==='lista',nu=m==='nuevo',p=PF.l.find(q=>q.id===m);
+  $('fTit').textContent=li?'¿Quién juega?':nu?'Nuevo perfil':'Editar perfil';$('fSub').textContent=p?'':'Cada perfil tiene su auto, sus monedas, sus rutas y sus récords.';
+  $('perfil').classList.toggle('esc',!li);$('fLis').hidden=!li;$('fNom').hidden=li;$('fMsg').textContent='';$('fTxt').value=p?p.n:'';$('fVa').textContent=li?'Nuevo perfil':nu?'Crear':'Guardar';$('fVa').hidden=li&&PF.l.length>=MAXPF;
+  $('fBor').hidden=!p||PF.l.length<2;$('fBor').firstChild.textContent='Borrar perfil';
+  if(li)$('fLis').innerHTML=PF.l.map(q=>{const s=q.id===PA?save:leeSave(q.id),n=Object.values(s.rt).filter(r=>r.done).length,c=Object.values(s.race||{}).reduce((a,r)=>a+(r.c??(r.p===1?1:0)),0);
+    return `<div class="perf"><button class="per" data-act="perf" data-id="${q.id}" aria-pressed="${q.id===PA}"><b>${esc(q.n)}</b><small>${s.runs?s.coins.toLocaleString('es')+'\u00a0monedas · '+n+(n===1?'\u00a0ruta':'\u00a0rutas')+(c?' · '+c+(c===1?'\u00a0copa':'\u00a0copas'):''):'Sin jugar'}</small></button><button class="edi" data-act="edita" data-id="${q.id}" aria-label="Editar ${esc(q.n)}">Editar</button></div>`}).join('');
+  showOv('perfil');if(nu)$('fTxt').focus();
+}
+function perfVa(){
+  if(fM==='lista'){openPerf('nuevo');return}
+  const n=$('fTxt').value.trim().replace(/\s+/g,' ').slice(0,12);PF=leePF();
+  if(!n){$('fMsg').textContent='Escribe un nombre.';return}
+  if(PF.l.some(p=>p.id!==fM&&p.n.toLowerCase()===n.toLowerCase())){$('fMsg').textContent='Ya hay un perfil con ese nombre.';return}
+  $('fTxt').blur();
+  if(fM==='nuevo'){if(PF.l.length>=MAXPF){openPerf();return}let id;guardaPF(q=>{id=q.s++;q.l.push({id,n,d:1})});ponPerf(id);store();toHome()}
+  else{guardaPF(q=>{const p=q.l.find(p=>p.id===fM);if(p)p.n=n});NOMBRE=perf().n;if(NET.room)say({n:NOMBRE});openPerf()}
+}
+function perfBorra(){
+  const p=PF.l.find(q=>q.id===fM);if(!p||PF.l.length<2)return;
+  if(!fSeg){fSeg=true;$('fBor').firstChild.textContent='Sí, borrar a '+p.n;$('fMsg').textContent='Se pierde todo el progreso de '+p.n+'. No se puede deshacer.';return}
+  const id=p.id;if(id===PA)ponPerf(PF.l.find(q=>q.id!==id).id);
+  guardaPF(q=>{q.l=q.l.filter(o=>o.id!==id)});escribe(LLAVE(id),'null');try{localStorage.removeItem('tirachinas.antes'+(id===1?'':'.p'+id))}catch(e){}campo();resetWorld();car=newCar();openPerf();
+}
+$('fTxt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();perfVa()}});
 
 // ---------- pasar la partida a otro teléfono ----------
 let pend=null;
@@ -1817,11 +1876,11 @@ async function copiaPart(){
 }
 function cargaPart(){
   const t=$('pTxt');
-  if(pend){try{localStorage.setItem('tirachinas.antes',JSON.stringify(save))}catch(e){}save={...save,...pend,elige:false,lv:{...CERO,...pend.lv},av:{...CEROA,...pend.av}};pend=null;store();toHome();marcaVeh();return}
+  if(pend){try{localStorage.setItem('tirachinas.antes'+(PA===1?'':'.p'+PA),JSON.stringify(save))}catch(e){}save={...save,...pend,elige:false,lv:{...CERO,...pend.lv},av:{...CEROA,...pend.av}};pend=null;store();toHome();marcaVeh();return}
   if(!t.value.trim()&&window.App&&App.pegar)t.value=App.pegar();
   if(!t.value.trim()){$('pMsg').textContent='Primero pega el código en el recuadro.';return}
   const o=leePart(t.value);if(!o){$('pMsg').textContent='Ese código no está completo. Cópialo de nuevo.';return}
-  pend=o;$('pGo').textContent='Reemplazar';$('pMsg').textContent='Esa partida tiene '+o.coins.toLocaleString('es')+' monedas y '+o.runs.toLocaleString('es')+' tiradas. Va a reemplazar la que tienes aquí.';
+  pend=o;$('pGo').textContent='Reemplazar';$('pMsg').textContent='Esa partida tiene '+o.coins.toLocaleString('es')+' monedas y '+o.runs.toLocaleString('es')+' tiradas. Va a reemplazar la de '+perf().n+'.';
 }
 $('pTxt').addEventListener('input',()=>{pend=null;$('pGo').textContent='Cargar';$('pMsg').textContent=''});
 
@@ -1830,10 +1889,12 @@ $('pTxt').addEventListener('input',()=>{pend=null;$('pGo').textContent='Cargar';
 window.atras=ya=>{
   if(state==='home')return 0;
   if(state==='fly'||state==='grid'){if(!ya)return 2;if(RM){campo();resetWorld();car=newCar();openRace()}else endRun();return 1}
+  if(state==='perfil'&&fM!=='lista'){openPerf();return 1}
   if(state==='lobby'){document.querySelector('#lobby [data-act=race]').click();return 1}
   if(RM){campo();resetWorld();car=newCar();openRace();return 1}
   toHome();return 1};
 window.enMenu=()=>state==='home';
+window.hayVersion=n=>{$('act').textContent='Hay una actualización: versión '+n;$('act').hidden=false};
 document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume()});
 
 // ---------- sonido ----------
@@ -1990,7 +2051,7 @@ function hud(){
 }
 
 $('loading').hidden=true;
-toHome();resize();
+toHome();if(PF.l.length>1)openPerf();resize();
 requestAnimationFrame(frame);
 if(window.App){$('ver').textContent='Versión '+App.version();$('ver').hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>App.listo()))}
 }
