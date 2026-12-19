@@ -260,8 +260,8 @@ const CAMP=[
   {id:'campo',name:'El Campo',tema:'campo',len:20000,seed:7041,fr:1,pago:1},
   {id:'canon',name:'Cañón rojo',tema:'canon',len:30000,seed:5177,fr:1.15,pago:1.35,c:[130,7400,.5,34,3300,1]},
   {id:'nieve',name:'Paso nevado',tema:'nieve',len:40000,seed:3391,fr:1.7,pago:1.75,c:[170,7000,2,36,3100,2]},
-  {id:'playa',name:'Costa dorada',tema:'playa',len:50000,seed:8123,fr:2,pago:2.2,c:[190,6800,4,40,3000,.4]},
-  {id:'noche',name:'Noche de luna',tema:'noche',len:60000,seed:1459,fr:2.05,pago:2.8,c:[210,6600,1,44,2900,3]},
+  {id:'playa',name:'Costa dorada',tema:'playa',len:50000,seed:8123,fr:1.7,pago:2.2,c:[190,6800,4,40,3000,.4]},
+  {id:'noche',name:'Noche de luna',tema:'noche',len:60000,seed:1459,fr:2.25,pago:2.8,c:[210,6600,1,44,2900,3]},
   {id:'sinfin',name:'Ruta sin fin',tema:'playa',len:1e8,inf:1,seed:4643,fr:1,get pago(){let p=1;for(const r of CAMP)if(!r.inf&&save.rt[r.id]&&save.rt[r.id].done)p=Math.max(p,r.pago);return p},c:[170,7000,2,36,3100,2]}
 ];
 // rutas para el avión con tirachinas
@@ -321,7 +321,7 @@ const UL=()=>save.veh==='avion'?UPA:UPS,nv=u=>(u.v?save.av:save.lv)[u.k];
 // cada nivel suma muy poco; cada quinto es un salto grande. E = fuerza efectiva de cada mejora
 const ef=l=>Math.floor(l/5)+.1*(l%5),E={};for(const k in CERO)Object.defineProperty(E,k,{get:()=>ef(save.lv[k])});for(const k in CEROA)Object.defineProperty(E,k,{get:()=>ef(save.av[k])});
 const gr=o=>{const r={};for(const k in o){const g=Math.floor(o[k]/5);r[k]=(k==='turbo'||k==='helice')&&o[k]?Math.max(1,g):g}return r};
-const P1=1.155,P2=1.075,P3=1.045,cost=u=>{const l=nv(u),c=u.base*P1**Math.min(l,50)*P2**clamp(l-50,0,50)*P3**Math.max(0,l-100)*(l%5===4?2:1),q=c<100?1:c<500?5:c<2000?10:c<20000?50:c<200000?500:5000;return Math.round(c/q)*q},lleno=u=>!!u.tope&&nv(u)>=u.tope;
+const P1=1.155,P2=1.075,P3=1.045,CK=3,cost=u=>{const l=nv(u),c=CK*u.base*P1**Math.min(l,50)*P2**clamp(l-50,0,50)*P3**Math.max(0,l-100)*(l%5===4?2:1),q=c<100?1:c<500?5:c<2000?10:c<20000?50:c<200000?500:5000;return Math.round(c/q)*q},lleno=u=>!!u.tope&&nv(u)>=u.tope;
 // cuánto rinde cada mejora según su fuerza: lo usan la física y el Taller
 const FO={goma:e=>380+35*Math.min(e,20)+14*Math.max(0,e-20),ruedas:e=>e<1?.55-.15*e:e<2?.4-.125*(e-1):.275*Math.exp(-(e-2)*.103),carro:e=>Math.exp(-.0145*e),turbo:e=>!e?0:e<1?.2+.39*e:.5+.09*e,giro:e=>Math.exp(-.041*e),
   susp:e=>1+.004*e,nitro:e=>1+.03*e,iman:e=>30+12*e,patro:e=>Math.round(10*e),alas:e=>60*Math.exp(-.105*e)+12,helice:e=>!e?0:e<1?.2+.385*e:.5+.085*e,fus:e=>Math.exp(-.0152*e),cola:e=>.72+.045*e,tanque:e=>1+.02*e,tren:e=>.48*Math.exp(-.11*e)+.07};
@@ -965,7 +965,7 @@ function planStage(){
   NODES.push([X,Y]);
   const drop=250+Math.min(130,i*22)+r()*30,L=1350+r()*300;
   st.down=[X,X+L];X+=L;Y-=drop;NODES.push([X,Y]);
-  const V=650+r()*350;st.valley=[X,X+V];X+=V;NODES.push([X,Y]);
+  const V=250+r()*200;st.valley=[X,X+V];X+=V;NODES.push([X,Y]);
   const up=(-60+r()*70)-Y,C=Math.max(1200,up*4.6);st.climb=[X,X+C];X+=C;Y+=up;NODES.push([X,Y]);
   st.x1=X;planX=X;planY=Y;PLAN.push(st);
 }
@@ -1182,7 +1182,7 @@ function setTema(k){
 const TRAMOS=['recta','lomas','salto','fork','slalom','rio','rodillos','arcos'];let bolsa=[],ult='';
 const TRC=['slalom','rodillos','arcos','lomas','recta','rio'];
 function planRace(suelto){
-  const i=PLAN.length,r=pr,st={i,x0:planX,seed:Math.floor(r()*1e6)},N=NODES;let X=planX,Y=planY;
+  const i=PLAN.length,r=pr,st={i,x0:planX,seed:Math.floor(r()*1e6)},N=NODES;let X=planX,Y=planY;const n0=N.length;
   if(!suelto&&i===0){st.k='salida';bolsa=[];ult='';X=2600;N.push([X,Y])}
   else if(!suelto&&X>=FIN){st.k='libre';X+=4000;N.push([X,Y])}
   else if(!suelto&&FIN-X<7200){st.k='final';X=FIN+3600;N.push([X,Y])}
@@ -1197,6 +1197,7 @@ function planRace(suelto){
     else if(k==='rio'){X+=3500;N.push([X,Y])}
     else if(k==='rodillos'){X+=2900;N.push([X,Y])}
     else{X+=3000;Y+=(r()-.5)*180-Y*.4;N.push([X,Y])}
+    if(suelto&&!/slalom|rodillos|rio/.test(st.k)){const L=X-st.x0,d=L*.05,up=d*.8+40+r()*60,C=Math.max(1300,up*5.5);if(X>FIN-300||X+C<FIN-300){for(let j=n0;j<N.length;j++)N[j][1]-=d*(N[j][0]-st.x0)/L;Y-=d;st.xm=X;X+=C;Y+=up;N.push([X,Y])}}
   }
   st.x1=X;planX=X;planY=Y;PLAN.push(st);
 }
@@ -1218,7 +1219,7 @@ function mkRiver(x,L){
 const archG=G3.Torus(330,17,12,40,Math.PI).rotateY(Math.PI/2);
 function mkArch(x,c){const y=terr(x,0),a=new T3.Mesh(archG,M.woodL);a.position.set(x,y-20,0);sh(a);world.add(a);const g=new T3.Group();for(let i=1;i<14;i++){const an=i/14*Math.PI,f=new T3.Mesh(PENNM,[M.cap,M.gold,M.blue][(i+c)%3]);f.position.set(0,Math.sin(an)*312,Math.cos(an)*312);f.rotation.z=Math.PI/2;g.add(f)}g.position.set(x,y-20,0);world.add(g)}
 function buildRace(st){
-  const r=rng(st.seed),x=st.x0,L=st.x1-x,sg=()=>r()<.5?-1:1,f=st.fork,k=st.k,z=a=>Math.round((r()*2-1)*a);
+  const r=rng(st.seed),x=st.x0,L=(st.xm||st.x1)-x,sg=()=>r()<.5?-1:1,f=st.fork,k=st.k,z=a=>Math.round((r()*2-1)*a);
   if(k==='salida'){trail(1300,z(120),5);mkPad(2050,z(110))}
   else if(k==='final'){const n=Math.floor((FIN-x)/1500);for(let j=0;j<n;j++){const a=x+400+j*1500,q=z(130);trail(a,q,5);if(j<n-1){if(j%2)addObs(a+700,-q*.8,50,'rock');else addObs(a+700,0,44,'roll',{a:180,w:.9,ph:r()*TAU})}}mkPad(FIN-1500,z(100));addCoin(x+700,26,'b',z(150));if(n>2)mkArch(FIN-700,0)}
   else if(k==='recta'){const a=sg()*115;mkPad(x+500,a);trail(x+760,a,5);addObs(x+1250,-a,24,'bale');addObs(x+1600,z(150),50,'rock');mkPad(x+L-420,-a);addCoin(x+L*.6,26,'b',-a*1.3)}
@@ -1231,6 +1232,7 @@ function buildRace(st){
   else if(k==='rodillos'){for(let j=0;j<3;j++)addObs(x+700+j*620,0,46,'roll',{a:185,w:.75+r()*.45,ph:r()*TAU});trail(x+420,z(130),5);trail(x+1700,z(130),5);mkPad(x+L-300,z(120))}
   else if(k==='arcos'){for(let j=0;j<4;j++)mkArch(x+450+j*620,j);const a=sg()*105;mkPad(x+800,a);mkPad(x+2040,-a);trail(x+1200,0,4);addObs(x+1500,a,26,'bale');addObs(x+1700,-a,48,'rock')}
   else if(k==='libre')trail(x+900,0,4);
+  if(st.xm){const q=z(120);trail(st.xm+120,q,4);addCoin(st.x1-140,26,'g',q,20+4*save.ri)}
   FE.sort((p,q)=>p.x0-q.x0);
   if(f){ribbon(roadX,f.x0,0);ribbon(f.x0,f.x1,1);ribbon(f.x0,f.x1,-1);roadX=f.x1}ribbon(roadX,st.x1,0);roadX=st.x1;
   // al doblarse el mundo, el recorte normal de la cámara no sirve
